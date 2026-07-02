@@ -1,0 +1,171 @@
+{
+  "app_name": "Struktur",
+  "personality": "6 Glass / Luxe DARK",
+  "personality_one_liner": "A cinematic, exclusive management tool for premium construction, built on quiet luxury, dark architectural depth, and brushed gold accents.",
+  "color": {
+    "surface": "#0C0C0E",
+    "onSurface": "#F2F2F2",
+    "surfaceSecondary": "#151619",
+    "onSurfaceSecondary": "#A0A0A5",
+    "surfaceTertiary": "#1E1F24",
+    "onSurfaceTertiary": "#7B7C82",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#0C0C0E",
+    "brand": "#C7A65B",
+    "brandPrimary": "#C7A65B",
+    "onBrandPrimary": "#0C0C0E",
+    "brandSecondary": "#342C19",
+    "onBrandSecondary": "#C7A65B",
+    "brandTertiary": "#221E14",
+    "onBrandTertiary": "#E5D2A5",
+    "success": "#2D4A37",
+    "onSuccess": "#AEE5C0",
+    "warning": "#5C421C",
+    "onWarning": "#F2C787",
+    "error": "#522222",
+    "onError": "#EAA8A8",
+    "border": "#282A30",
+    "borderStrong": "#3F424A",
+    "divider": "#1E1F24"
+  },
+  "typography": {
+    "displayFontFamily": "Fraunces",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous magazine-like vertical breathing room. Cards and glass panels must not crowd each other; intentional negative space conveys luxury.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use heavy blur paired with translucent tinted bases (≥75% opacity) underneath text for readability.",
+      "Apply glass effects to bottom tab bar, floating action buttons, sticky headers, and hero/feature cards.",
+      "Ensure foreground text on glass surfaces remains highly legible using the active theme's onSurface color."
+    ],
+    "dont's": [
+      "Never blur form fields or body text regions.",
+      "Do not rely solely on blur without a tinted background layer; always enforce contrast.",
+      "Do not apply glass to every single list row; reserve it for elevated or overlay components."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Inloggning (Login)",
+      "purpose": "Secure portal into the system, emphasizing exclusivity via a moody architectural background.",
+      "states": {
+        "loading": "Cinematic fade with gold spinner.",
+        "empty": "N/A",
+        "error": "Frosted glass toast with dark red tint and readable text."
+      },
+      "layout": "Full-bleed dark architectural background image with a vertical top-to-bottom gradient scrim (transparent to 80% surfaceInverse). A frosted glass login panel sits in the bottom third of the screen containing email/password inputs and a gold brandPrimary CTA. Typography uses Fraunces for the title."
+    },
+    {
+      "name": "Översikt (Dashboard)",
+      "purpose": "A commanding overview of active projects, recent updates, and quick access to logging time/driving.",
+      "states": {
+        "loading": "Dark shimmer over skeleton glass cards.",
+        "empty": "A luxurious concrete texture background with a soft prompt to start a project.",
+        "error": "Error message floating on a dark frosted card with a retry button."
+      },
+      "layout": "Sticky frosted header. A high-contrast hero card at the top displaying the most urgent project or summary metric. Below, a grid or list of quick action tiles (Tidrapportering, Körjournal) housed in glassmorphic cards over a dark background. Elegant use of whitespace; no cluttered data tables."
+    },
+    {
+      "name": "Projekt (Projects & Detail)",
+      "purpose": "Browse active construction sites and delve into details, timelines, and photo galleries.",
+      "states": {
+        "loading": "Centered sleek spinner.",
+        "empty": "An elegant illustration or high-contrast photo of a crane, with a button 'Skapa Projekt'.",
+        "error": "Glass panel with error details."
+      },
+      "layout": "List view uses edge-to-edge images of the project sites with a 3-stop vertical gradient scrim ensuring Fraunces-set project titles are perfectly legible. Detail view uses a cinematic hero image, followed by overlapping frosted cards for timeline status, address, and an embedded photo gallery grid."
+    },
+    {
+      "name": "Tidrapportering (Time Tracking)",
+      "purpose": "Frictionless time logging with large, clear inputs and a premium tactile feel.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Illustration of a watch/clock in gold tones; 'Ingen tid rapporterad idag'.",
+        "error": "Error toast."
+      },
+      "layout": "Form elements use solid surfaceSecondary backgrounds (no glass for inputs). Large numeric typography using Geist. A sticky primary CTA ('Spara Tid') at the bottom within a fixed glass container. A subtle gold gradient can highlight the active project selector."
+    },
+    {
+      "name": "Körjournal (Driving Journal)",
+      "purpose": "Track driving distances and routes seamlessly.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Soft text: 'Inga resor registrerade ännu'.",
+        "error": "Error toast."
+      },
+      "layout": "Clean, single-column form with clear separation between 'Från', 'Till', and 'Kilometer'. Inputs use dark secondary surfaces. Bottom sticky CTA for 'Spara Resa'."
+    },
+    {
+      "name": "Material & Fakturor (Materials & Invoices)",
+      "purpose": "Admin-focused tools for tracking costs and generating elegant quotes.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Document-inspired icon in brandTertiary with 'Inga fakturor än'.",
+        "error": "Error toast."
+      },
+      "layout": "A split-tab view (segmented control in frosted glass) at the top to switch between Materials and Invoices. Data is presented in cleanly spaced list items with the price/cost heavily weighted in Geist typography. A floating action button (FAB) for adding new items."
+    }
+  ],
+  "images": {
+    "login_bg": {
+      "url": "https://images.unsplash.com/photo-1526289034009-0240ddb68ce3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbW9kZXJuJTIwYXJjaGl0ZWN0dXJlJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzgzMDMyNzk2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark moody modern architecture"
+    },
+    "empty_projects": {
+      "url": "https://images.unsplash.com/photo-1592395700302-d433884e8d45?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwY29uc3RydWN0aW9uJTIwY3JhbmUlMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODMwMzI3OTZ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Minimalist construction crane"
+    },
+    "texture_bg": {
+      "url": "https://images.unsplash.com/photo-1521459467264-802e2ef3141f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjb25jcmV0ZSUyMHRleHR1cmV8ZW58MHx8fHwxNzgzMDMyNzk2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Luxury dark concrete texture"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the '6 Glass / Luxe DARK' personality. The UI must feel like a premium, exclusive service, not a generic construction tracker. Heavy use of deep charcoal/black, offset by brushed gold accents.",
+    "Implement the 'Text on image - MANDATORY gradient-to-dark scrim pattern' rule. Any text over the login background or project images MUST have a 3-stop vertical gradient scrim (transparent -> ~20% surfaceInverse -> >=70% surfaceInverse).",
+    "Use 'Fraunces' (serif) for display titles, headers, and brand moments to create an authoritative, architectural feel. Use 'Geist' for body text, numbers, and form inputs for crisp readability.",
+    "All labels, placeholders, and UI text must be in Swedish.",
+    "Forms (like Tidrapportering and Körjournal) must use labels above inputs, solid surfaceSecondary backgrounds for the inputs themselves (no glass on inputs), and a sticky primary CTA at the bottom above the safe area.",
+    "Avoid the color blue entirely. Ensure all interactive states, accents, and glows use the defined gold/bronze brand tokens.",
+    "Wire subtle haptics directly on all primary interactions, tab switches, and form submissions."
+  ]
+}
